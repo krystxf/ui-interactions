@@ -1,9 +1,9 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
-export default function WithBackLayout({
+const WithBackLayout = ({
 	children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{ children: React.ReactNode }>) => {
 	return (
 		<>
 			<Link
@@ -16,4 +16,6 @@ export default function WithBackLayout({
 			{children}
 		</>
 	);
-}
+};
+
+export default WithBackLayout;
