@@ -1,3 +1,4 @@
+import type { gsap } from "gsap";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { fitToScreen } from "../lib/animation/elements";

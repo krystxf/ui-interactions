@@ -20,7 +20,6 @@
 		"@heroui/styles": "^3.0.1",
 		"clsx": "^2.1.1",
 		"gsap": "^3.14.2",
-		"lucide-react": "^1.7.0",
 		"next": "^15.2.3",
 		"react": "^19.0.0",
 		"react-dom": "^19.0.0",
