@@ -48,7 +48,7 @@ export const AvatarListPanel = ({
 			)}
 		>
 			<span
-				className="font-medium text-base text-gray-500"
+				className="text-base font-medium text-gray-500"
 				data-animate-pin=""
 				data-flip-id="heading"
 			>
@@ -56,7 +56,7 @@ export const AvatarListPanel = ({
 			</span>
 			<button
 				aria-label={`Close ${TITLE}`}
-				className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-gray-500 outline-none transition-colors hover:bg-black/5 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-gray-300 active:bg-black/10"
+				className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-gray-500 transition-colors outline-none hover:bg-black/5 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-gray-300 active:bg-black/10"
 				data-animate-pin=""
 				data-flip-id="close"
 				onClick={onClose}
@@ -69,13 +69,13 @@ export const AvatarListPanel = ({
 		{avatars.map((avatar, index) => (
 			<span className="flex items-center gap-3" key={avatar.src ?? avatar.name}>
 				<PersonAvatar
-					className="ring-(--avatar-list-bg) ring-2"
+					className="ring-2 ring-(--avatar-list-bg)"
 					data-flip-id={`avatar-${index}`}
 					person={avatar}
 					size={size}
 				/>
 				<span
-					className="cursor-pointer whitespace-nowrap font-medium text-gray-700 text-sm underline-offset-2 hover:underline"
+					className="cursor-pointer text-sm font-medium whitespace-nowrap text-gray-700 underline-offset-2 hover:underline"
 					data-flip-id={`name-${index}`}
 				>
 					{avatar.name}

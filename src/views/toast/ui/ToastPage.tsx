@@ -79,8 +79,8 @@ export const ToastPage = () => {
 	return (
 		<div className="flex flex-1 flex-col items-center justify-center gap-4 px-8">
 			<div className="flex flex-col items-center gap-1 text-center">
-				<h1 className="font-bold text-2xl text-gray-900">Animated Toasts</h1>
-				<p className="text-gray-500 text-sm">
+				<h1 className="text-2xl font-bold text-gray-900">Animated Toasts</h1>
+				<p className="text-sm text-gray-500">
 					Built on top of Sonner with GSAP animations
 				</p>
 			</div>

@@ -62,7 +62,7 @@ export const AvatarList = ({
 				>
 					{avatars.slice(0, max).map((avatar, index) => (
 						<PersonAvatar
-							className="-ml-2 ring-(--avatar-list-bg) ring-2 first:ml-0"
+							className="-ml-2 ring-2 ring-(--avatar-list-bg) first:ml-0"
 							data-flip-id={`avatar-${index}`}
 							key={avatar.src ?? avatar.name}
 							person={avatar}
@@ -71,7 +71,7 @@ export const AvatarList = ({
 					))}
 					{overflow > 0 && (
 						<span
-							className="relative -ml-2 flex shrink-0 items-center justify-center rounded-full bg-white font-medium text-gray-600 text-xs ring-(--avatar-list-bg) ring-2"
+							className="relative -ml-2 flex shrink-0 items-center justify-center rounded-full bg-white text-xs font-medium text-gray-600 ring-2 ring-(--avatar-list-bg)"
 							data-flip-id="overflow"
 							style={{ width: size, height: size }}
 						>

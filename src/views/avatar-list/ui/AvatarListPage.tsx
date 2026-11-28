@@ -5,8 +5,8 @@ export const AvatarListPage = () => {
 	return (
 		<div className="flex flex-1 flex-col items-center gap-8 px-8 pt-[30vh]">
 			<div className="flex flex-col items-center gap-1 text-center">
-				<h1 className="font-bold text-2xl text-gray-900">Avatar List</h1>
-				<p className="text-gray-500 text-sm">Click a stack to expand it</p>
+				<h1 className="text-2xl font-bold text-gray-900">Avatar List</h1>
+				<p className="text-sm text-gray-500">Click a stack to expand it</p>
 			</div>
 			{/* fixed slots, so an expanding example doesn't push its neighbors */}
 			<div className="flex flex-wrap items-start justify-center gap-8">

@@ -72,7 +72,7 @@ export const NotFoundContent = () => {
 				/>
 			</svg>
 			<div className="flex flex-col items-center gap-4">
-				<h1 className="font-bold text-7xl text-gray-900">4*4</h1>
+				<h1 className="text-7xl font-bold text-gray-900">4*4</h1>
 				<p className="text-gray-500">Page not found</p>
 				<Link
 					className="text-gray-500 underline transition-colors hover:text-gray-900"

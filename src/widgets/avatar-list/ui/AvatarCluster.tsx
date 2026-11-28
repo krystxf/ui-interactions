@@ -95,7 +95,7 @@ export const AvatarCluster = ({
 						})}
 					</span>
 					<span
-						className="shrink-0 text-gray-800 tabular-nums leading-none"
+						className="shrink-0 leading-none text-gray-800 tabular-nums"
 						data-flip-id="count"
 						style={{ fontSize: size * 0.4 }}
 					>

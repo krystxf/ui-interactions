@@ -16,27 +16,27 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@base-ui/react": "^1.3.0",
-		"@heroui/react": "^3.0.1",
-		"@heroui/styles": "^3.0.1",
+		"@base-ui/react": "^1.9.0",
+		"@heroui/react": "^3.2.8",
+		"@heroui/styles": "^3.2.8",
 		"clsx": "^2.1.1",
-		"gsap": "^3.14.2",
+		"gsap": "^3.15.1",
 		"next": "^15.2.3",
-		"react": "^19.0.0",
-		"react-dom": "^19.0.0",
-		"sonner": "^2.0.7",
-		"tailwind-merge": "^3.5.0",
-		"tailwindcss": "^4.2.2",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"sonner": "^2.0.8",
+		"tailwind-merge": "^3.7.1",
+		"tailwindcss": "^4.3.5",
 		"web-haptics": "^0.0.6"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.4.9",
+		"@biomejs/biome": "^2.6.9",
 		"@playwright/test": "^1.55.0",
-		"@tailwindcss/postcss": "^4.0.15",
-		"@types/node": "^24.12.0",
-		"@types/react": "^19.2.14",
-		"@types/react-dom": "^19.2.3",
-		"postcss": "^8.5.3",
+		"@tailwindcss/postcss": "^4.3.5",
+		"@types/node": "^24.19.4",
+		"@types/react": "^19.3.3",
+		"@types/react-dom": "^19.3.0",
+		"postcss": "^8.5.34",
 		"typescript": "~5.9.3"
 	}
 }
