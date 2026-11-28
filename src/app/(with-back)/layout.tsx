@@ -1,19 +1,14 @@
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
+import { BackLink } from "@/shared/ui/BackLink";
 
-export default function WithBackLayout({
+const WithBackLayout = ({
 	children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{ children: React.ReactNode }>) => {
 	return (
 		<>
-			<Link
-				className="absolute top-6 left-6 z-50 flex items-center gap-1 text-gray-400 text-sm transition-colors hover:text-gray-600"
-				href="/"
-			>
-				<ArrowLeft className="size-4" />
-				Back
-			</Link>
+			<BackLink />
 			{children}
 		</>
 	);
-}
+};
+
+export default WithBackLayout;

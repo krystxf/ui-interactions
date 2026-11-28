@@ -1,8 +1,8 @@
-import "@/styles/globals.css";
+import "./globals.css";
 
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
-import { Footer } from "@/components/footer";
+import { Footer } from "@/widgets/footer";
 
 export const metadata: Metadata = {
 	title: {
@@ -19,9 +19,7 @@ const poppins = Poppins({
 	variable: "--font-poppins",
 });
 
-export default function RootLayout({
-	children,
-}: Readonly<{ children: React.ReactNode }>) {
+const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
 	return (
 		<html lang="en">
 			<body className={`${poppins.className} flex min-h-screen flex-col`}>
@@ -30,4 +28,6 @@ export default function RootLayout({
 			</body>
 		</html>
 	);
-}
+};
+
+export default RootLayout;
