@@ -7,12 +7,9 @@ import {
 	visibleElements,
 } from "./elements";
 import { clipTo, cornerOffset } from "./geometry";
-import { createGhost, removeGhosts } from "./ghost";
+import { createGhost } from "./ghost";
 import { ease, Flip, gsap } from "./gsap";
 import { boxDuration, itemDuration, rowDelay } from "./timing";
-
-/** The box styles the animation sets, cleared again once it ends */
-const BOX_PROPS = "left,top,width,height";
 
 /** Where everything was on screen before the change, mid-animation included */
 interface FirstLayout {
@@ -87,17 +84,6 @@ export const animateTransition = ({
 		);
 };
 
-/** Stops a running animation and removes what it left behind */
-export const stopTransition = (
-	timeline: gsap.core.Timeline | null,
-	container: HTMLElement | null,
-	box: HTMLElement | null,
-) => {
-	timeline?.kill();
-	removeGhosts(container);
-	if (box) gsap.set(box, { clearProps: BOX_PROPS });
-};
-
 const animateBox = (
 	{ container, first, last, boxDuration }: Transition,
 	box: HTMLElement,
@@ -120,7 +106,7 @@ const animateBox = (
 			width: last.rect.width,
 			height: last.rect.height,
 			borderRadius: last.radius,
-			clearProps: BOX_PROPS,
+			clearProps: "left,top,width,height",
 		},
 		0,
 	);

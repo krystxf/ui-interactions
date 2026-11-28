@@ -1,12 +1,9 @@
-import type { gsap } from "gsap";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { fitToScreen } from "../lib/animation/elements";
-import {
-	animateTransition,
-	captureLayout,
-	stopTransition,
-} from "../lib/animation/transition";
+import { removeGhosts } from "../lib/animation/ghost";
+import { gsap } from "../lib/animation/gsap";
+import { animateTransition, captureLayout } from "../lib/animation/transition";
 
 /**
  * Opens and closes an avatar list. React swaps the layout at once, then GSAP
@@ -19,19 +16,20 @@ export const useAvatarList = (avatarCount: number) => {
 	const boxRef = useRef<HTMLDivElement>(null);
 	const triggerRef = useRef<HTMLButtonElement>(null);
 	const closeRef = useRef<HTMLButtonElement>(null);
-	const timeline = useRef<gsap.core.Timeline | null>(null);
+	const animation = useRef<gsap.Context | null>(null);
 
 	// stop animating once the list is gone
 	useEffect(
 		() => () => {
-			timeline.current?.kill();
+			animation.current?.revert();
 		},
 		[],
 	);
 
+	// kills every tween and puts back the styles it changed
 	const stop = () => {
-		stopTransition(timeline.current, containerRef.current, boxRef.current);
-		timeline.current = null;
+		animation.current?.revert();
+		animation.current = null;
 	};
 
 	const toggle = () => {
@@ -62,12 +60,10 @@ export const useAvatarList = (avatarCount: number) => {
 		const first = captureLayout(container, box);
 		stop();
 		update();
-		timeline.current = animateTransition({
-			container,
-			box,
-			first,
-			expanding,
-			avatarCount,
+		animation.current = gsap.context(() => {
+			animateTransition({ container, box, first, expanding, avatarCount });
+			// the copies of removed elements are not tweens, so remove them here
+			return () => removeGhosts(container);
 		});
 	};
 
